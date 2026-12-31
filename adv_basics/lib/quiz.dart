@@ -31,10 +31,16 @@ class _QuizState extends State<Quiz>{
 
     if(selectedAnswers.length == questions.length){
       setState((){
-        selectedAnswers = [];
         activeScreen = 'results-screen';
       });
     }
+  }
+
+  void restartQuiz(){
+    setState((){
+      activeScreen = 'start-screen';
+      selectedAnswers = [];
+    });
   }
 
   // Widget? activeScreen;
@@ -62,7 +68,7 @@ class _QuizState extends State<Quiz>{
     }
 
     if(activeScreen == 'results-screen'){
-      screenWidget = ResultsScreen();
+      screenWidget = ResultsScreen(chosenAnswers: selectedAnswers, onRestart: restartQuiz);
     }
 
     return MaterialApp(
